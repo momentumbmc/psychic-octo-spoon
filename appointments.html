@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule an Appointment — The Happiness Company Business Solutions Private Limited</title>
+  <meta name="description" content="We engineer businesses to perform better, adapt faster and grow sustainably">
+  <link rel="stylesheet" href="css/style.css">
+  <meta property="og:title" content="BUSINESS ENGINEERING. Don't just grow the business. Engineer it.">
+  <meta property="og:description" content="We engineer businesses to perform better, adapt faster and grow sustainably">
+  <meta property="og:image" content="assets/shared/logo.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/shared/logo.svg">
+
+  <style>
+    /* ============================================================
+       EXECUTIVE SCHEDULING PORTAL — 9.9/10 Tier-1 Corporate App UI
+       Scoped strictly to appointments.html (zero global overrides)
+       ============================================================ */
+
+    body.exec-portal {
+      --p-navy: #051C2C;
+      --p-navy-elev: #0A253A;
+      --p-blue: #1868DB;
+      --p-blue-soft: #60A5FA;
+      --p-emerald: #10B981;
+      --p-ink: #0A1220;
+      --p-body: #424B5A;
+      --p-mute: #6B7280;
+      --p-rule: #E5EAF1;
+      --p-surface: #FFFFFF;
+      --p-canvas: #F5F7FB;
+      --p-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--p-canvas);
+      background-image:
+        radial-gradient(ellipse 85% 48% at 50% -12%, rgba(24, 104, 219, 0.07) 0%, rgba(24, 104, 219, 0) 68%),
+        linear-gradient(180deg, #F8FAFD 0%, #F2F5FA 100%);
+      color: var(--p-ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ---- Whisper-Quiet Floating Brand Bar ---- */
+    .portal-bar {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 24px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .portal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--p-ink);
+      min-width: 0;
+    }
+
+    .portal-brand img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .portal-brand__name {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--p-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .portal-bar__right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .portal-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(5, 28, 44, 0.09);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--p-body);
+      text-decoration: none;
+      transition: background 0.2s var(--p-ease), border-color 0.2s var(--p-ease), color 0.2s var(--p-ease);
+    }
+
+    .portal-pill-link:hover {
+      background: #FFFFFF;
+      border-color: rgba(24, 104, 219, 0.35);
+      color: var(--p-navy);
+    }
+
+    /* ---- Main Unified Split Workspace ---- */
+    .portal-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portal-frame {
+      display: grid;
+      grid-template-columns: 364px minmax(0, 1fr);
+      background: var(--p-surface);
+      border-radius: 14px;
+      box-shadow:
+        0 28px 70px -20px rgba(5, 28, 44, 0.13),
+        0 6px 20px -6px rgba(5, 28, 44, 0.06),
+        0 0 0 1px rgba(5, 28, 44, 0.075);
+      overflow: hidden;
+      min-height: 700px;
+    }
+
+    /* ============================================================
+       LEFT RAIL — Deep McKinsey Obsidian-Navy Executive Dossier
+       ============================================================ */
+    .portal-rail {
+      position: relative;
+      background-color: var(--p-navy);
+      color: #FFFFFF;
+      padding: 32px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Subtle architectural grid & ambient luxury light */
+    .portal-rail::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 100% 0%, rgba(24, 104, 219, 0.28) 0%, rgba(24, 104, 219, 0) 56%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 65%, rgba(0, 0, 0, 0.15) 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 65%, rgba(0, 0, 0, 0.15) 100%);
+      pointer-events: none;
+    }
+
+    .portal-rail > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .rail-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 5px 10px 5px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #B8D4F8;
+      margin-bottom: 22px;
+      transition: color 0.25s var(--p-ease), border-color 0.25s var(--p-ease);
+    }
+
+    .rail-status--existing {
+      color: #A7F3D0;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .rail-status__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3B82F6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.28);
+      flex-shrink: 0;
+      transition: background 0.25s var(--p-ease), box-shadow 0.25s var(--p-ease);
+    }
+
+    .rail-status--existing .rail-status__dot {
+      background: var(--p-emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+    }
+
+    .rail-title {
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+
+    .rail-lead {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 24px;
+    }
+
+    /* Hairline Precision Specifications */
+    .rail-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 22px;
+    }
+
+    .rail-spec {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.35;
+    }
+
+    .rail-spec__icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: grid;
+      place-items: center;
+      color: #93C5FD;
+      flex-shrink: 0;
+    }
+
+    .rail-spec__icon--existing {
+      color: #6EE7B7;
+    }
+
+    /* Signature Vault-Style Strict Non-Negotiable NDA Card */
+    .rail-nda {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-left: 2.5px solid var(--p-blue);
+      border-radius: 8px;
+      padding: 16px 16px 15px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .rail-nda__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rail-nda__shield {
+      color: #60A5FA;
+      flex-shrink: 0;
+    }
+
+    .rail-nda__title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .rail-nda__pill {
+      margin-left: auto;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      background: rgba(24, 104, 219, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .rail-nda__body {
+      font-size: 12.5px;
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 10px;
+    }
+
+    .rail-nda__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #93C5FD;
+      text-decoration: none;
+      transition: color 0.2s var(--p-ease);
+    }
+
+    .rail-nda__link:hover {
+      color: #FFFFFF;
+    }
+
+    /* Compact Optional Agenda Accordion Inside Rail */
+    .rail-agenda {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 14px;
+      margin-bottom: 20px;
+    }
+
+    .rail-agenda summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      padding: 4px 0;
+      user-select: none;
+      transition: color 0.2s var(--p-ease);
+    }
+
+    .rail-agenda summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rail-agenda summary:hover {
+      color: #FFFFFF;
+    }
+
+    .rail-agenda__chevron {
+      color: rgba(255, 255, 255, 0.55);
+      transition: transform 0.25s var(--p-ease);
+    }
+
+    .rail-agenda[open] .rail-agenda__chevron {
+      transform: rotate(180deg);
+      color: #93C5FD;
+    }
+
+    .rail-agenda__list {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-agenda__item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .rail-agenda__idx {
+      font-size: 11px;
+      font-weight: 600;
+      color: #60A5FA;
+      font-variant-numeric: tabular-nums;
+      padding-top: 1px;
+    }
+
+    .rail-agenda__idx--existing {
+      color: #34D399;
+    }
+
+    .rail-agenda__item strong {
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 500;
+      display: block;
+    }
+
+    .rail-agenda__item span {
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    /* Direct Desk Coordinates Pinned at Rail Bottom */
+    .rail-desk {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rail-desk__label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .rail-desk__links {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.5px;
+    }
+
+    .rail-desk__links a {
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      width: fit-content;
+      transition: color 0.2s var(--p-ease);
+    }
+
+    .rail-desk__links a:hover {
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       RIGHT PANE — Crisp White Gallery Calendar Stage
+       ============================================================ */
+    .portal-stage {
+      display: flex;
+      flex-direction: column;
+      background: var(--p-surface);
+      min-width: 0;
+    }
+
+    /* Sleek Fintech/Corporate Segmented Control Header */
+    .stage-top {
+      padding: 20px 26px 16px;
+      border-bottom: 1px solid var(--p-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .segment-well {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: #F1F4F9;
+      border: 1px solid rgba(5, 28, 44, 0.06);
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    .segment-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 7px;
+      padding: 11px 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition:
+        background 0.22s var(--p-ease),
+        box-shadow 0.22s var(--p-ease),
+        border-color 0.22s var(--p-ease);
+    }
+
+    .segment-btn:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .segment-btn[aria-selected="true"] {
+      background: #FFFFFF;
+      border-color: rgba(5, 28, 44, 0.07);
+      box-shadow:
+        0 2px 8px rgba(5, 28, 44, 0.07),
+        0 1px 2px rgba(5, 28, 44, 0.04);
+    }
+
+    .segment-btn__main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .segment-btn__dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      flex-shrink: 0;
+      transition: background 0.22s var(--p-ease), box-shadow 0.22s var(--p-ease);
+    }
+
+    .segment-btn[aria-selected="true"] .segment-btn__dot {
+      background: var(--p-blue);
+      box-shadow: 0 0 0 3px rgba(24, 104, 219, 0.16);
+    }
+
+    .segment-btn[data-client-type="existing"][aria-selected="true"] .segment-btn__dot {
+      background: var(--p-emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .segment-btn__text {
+      min-width: 0;
+    }
+
+    .segment-btn__kicker {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--p-mute);
+      line-height: 1.2;
+      margin-bottom: 2px;
+      transition: color 0.2s var(--p-ease);
+    }
+
+    .segment-btn[aria-selected="true"] .segment-btn__kicker {
+      color: var(--p-blue);
+    }
+
+    .segment-btn[data-client-type="existing"][aria-selected="true"] .segment-btn__kicker {
+      color: #059669;
+    }
+
+    .segment-btn__label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.012em;
+      color: var(--p-ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .segment-btn__badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--p-mute);
+      background: rgba(5, 28, 44, 0.045);
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .segment-btn[aria-selected="true"] .segment-btn__badge {
+      color: var(--p-navy);
+      background: #F1F5FA;
+    }
+
+    /* Live Zcal Calendar Canvas */
+    .stage-calendar {
+      flex: 1 1 auto;
+      padding: 18px 22px 20px;
+      min-height: 560px;
+      background: #FFFFFF;
+    }
+
+    .stage-widget-stack {
+      position: relative;
+      width: 100%;
+    }
+
+    .stage-pane {
+      width: 100%;
+      transition: opacity 0.24s var(--p-ease);
+    }
+
+    /* Full-width hidden clip ensures Zcal renders desktop width before reveal */
+    .stage-pane.is-hidden {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .stage-calendar .zcal-inline-widget {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .stage-calendar .zcal-inline-widget > a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--p-blue);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* Quiet Precision Footer Strip inside Right Pane */
+    .stage-foot {
+      padding: 13px 26px;
+      border-top: 1px solid #EEF2F7;
+      background: #FAFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--p-mute);
+    }
+
+    .stage-foot__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-foot__pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--p-emerald);
+      flex-shrink: 0;
+    }
+
+    .stage-foot__open {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--p-blue);
+      text-decoration: none;
+    }
+
+    .stage-foot__open:hover {
+      color: var(--p-navy);
+      text-decoration: underline;
+    }
+
+    /* ---- Whisper-Quiet Institutional Legal Footer ---- */
+    .portal-legal {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--p-mute);
+    }
+
+    .portal-legal__cin {
+      display: inline-block;
+      margin-left: 10px;
+      padding-left: 10px;
+      border-left: 1px solid #D5DEE9;
+      letter-spacing: 0.03em;
+    }
+
+    .portal-legal__right {
+      color: var(--p-mute);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (Tablet & Mobile Precision)
+       ============================================================ */
+    @media (max-width: 1140px) {
+      .portal-frame {
+        grid-template-columns: 320px minmax(0, 1fr);
+      }
+
+      .portal-rail {
+        padding: 26px 22px 22px;
+      }
+
+      .rail-title {
+        font-size: 26px;
+      }
+
+      .segment-btn__badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .portal-frame {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      /* Compact mobile-first executive header rail so calendar stays immediately reachable */
+      .portal-rail {
+        padding: 22px 22px 20px;
+      }
+
+      .rail-status {
+        margin-bottom: 12px;
+      }
+
+      .rail-title {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+
+      .rail-lead {
+        font-size: 13.5px;
+        margin-bottom: 16px;
+      }
+
+      .rail-specs {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        padding: 12px 0;
+        margin-bottom: 16px;
+      }
+
+      .rail-nda {
+        margin-bottom: 12px;
+      }
+
+      .rail-agenda {
+        margin-bottom: 0;
+      }
+
+      .rail-desk {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-bar {
+        padding: 14px 16px 10px;
+      }
+
+      .portal-brand__name {
+        font-size: 12.5px;
+        max-width: 205px;
+      }
+
+      .portal-pill-link span {
+        display: none;
+      }
+
+      .portal-main {
+        padding: 0 12px 20px;
+      }
+
+      .portal-frame {
+        border-radius: 12px;
+      }
+
+      .portal-rail {
+        padding: 18px 16px 16px;
+      }
+
+      .rail-title {
+        font-size: 22px;
+      }
+
+      .rail-specs {
+        display: none;
+      }
+
+      .rail-nda {
+        padding: 13px 14px;
+      }
+
+      .rail-nda__pill {
+        display: none;
+      }
+
+      .stage-top {
+        padding: 14px 14px 12px;
+      }
+
+      .segment-well {
+        grid-template-columns: 1fr;
+      }
+
+      .segment-btn {
+        padding: 10px 12px;
+      }
+
+      .stage-calendar {
+        padding: 12px 8px 16px;
+        min-height: 500px;
+      }
+
+      .stage-foot {
+        padding: 12px 14px;
+      }
+
+      .portal-legal {
+        padding: 0 16px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .portal-legal__cin {
+        display: block;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        margin-top: 2px;
+      }
+    }
+  </style>
+</head>
+
+<body class="exec-portal">
+  <a href="#booking-workspace" class="skip-link">Skip to scheduling calendar</a>
+
+  <!-- ======== WHISPER-QUIET INSTITUTIONAL BRAND BAR ======== -->
+  <header class="portal-bar">
+    <a href="index.html" class="portal-brand" title="The Happiness Company Business Solutions Private Limited">
+      <img src="assets/shared/logo.png" width="26" height="26"
+        alt="The Happiness Company Business Solutions Private Limited">
+      <span class="portal-brand__name">The Happiness Company Business Solutions Private Limited</span>
+    </a>
+
+    <div class="portal-bar__right">
+      <a href="tel:+919481369078" class="portal-pill-link" aria-label="Call Executive Desk">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>+91 94813 69078</span>
+      </a>
+      <a href="index.html" class="portal-pill-link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Main Website</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ======== UNIFIED SPLIT-PANE EXECUTIVE SCHEDULING APP ======== -->
+  <main id="booking-workspace" class="portal-main">
+    <section class="portal-frame" aria-label="Executive Appointment Scheduler">
+
+      <!-- LEFT RAIL: Deep McKinsey Navy Dossier & Strict NDA Vault -->
+      <aside class="portal-rail">
+        <div id="rail-status" class="rail-status">
+          <span class="rail-status__dot" aria-hidden="true"></span>
+          <span id="rail-status-label">New Client Scheduling</span>
+        </div>
+
+        <h1 id="rail-title" class="rail-title">Strategic Diagnostic Session.</h1>
+        <p id="rail-lead" class="rail-lead">A confidential working session with our senior practitioners to diagnose
+          operational friction, workforce alignment, procurement, and margin leakage.</p>
+
+        <ul id="rail-specs" class="rail-specs">
+          <li class="rail-spec">
+            <span class="rail-spec__icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span>60–90 Min &middot; Senior Practitioner-Led</span>
+          </li>
+          <li class="rail-spec">
+            <span class="rail-spec__icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+            </span>
+            <span>Private Video Briefing or On-Site Audit</span>
+          </li>
+          <li class="rail-spec">
+            <span class="rail-spec__icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </span>
+            <span>Structured Root-Cause Brief &middot; Not a Sales Call</span>
+          </li>
+        </ul>
+
+        <!-- Signature Strict Non-Negotiable NDA Mandate -->
+        <div class="rail-nda" role="note" aria-label="Strict Non-Negotiable NDA Policy">
+          <div class="rail-nda__head">
+            <svg class="rail-nda__shield" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+            <span class="rail-nda__title">Strict NDA Policy</span>
+            <span class="rail-nda__pill">Non-Negotiable</span>
+          </div>
+          <p class="rail-nda__body">Every conversation, operational disclosure, and financial figure shared with us is
+            strictly bound by our non-negotiable Non-Disclosure Protocol&mdash;before, during, and after your session.
+            Zero third-party sharing.</p>
+          <a id="rail-nda-link"
+            href="mailto:business@happinesscompany.in?subject=Request%20for%20Countersigned%20Mutual%20NDA%20%E2%80%94%20Strategic%20Diagnostic%20Session&amp;body=Dear%20Executive%20Desk%20%E2%80%94%20The%20Happiness%20Company%20Business%20Solutions%20Private%20Limited%2C%0D%0A%0D%0APrior%20to%20sharing%20organizational%2C%20operational%2C%20or%20financial%20details%20for%20our%20Strategic%20Diagnostic%20Session%2C%20please%20share%20your%20standard%20Mutual%20Non-Disclosure%20Agreement%20(NDA)%20for%20review%20and%20countersignature.%0D%0A%0D%0AOrganization%20Name%3A%20%5BEnter%20Organization%20Name%5D%0D%0AAuthorized%20Signatory%20%26%20Title%3A%20%5BEnter%20Name%20%26%20Designation%5D%0D%0AScheduled%20%2F%20Preferred%20Session%20Date%3A%20%5BEnter%20Date%20%26%20Time%5D%0D%0ADirect%20Contact%20Number%3A%20%5BEnter%20Phone%20Number%5D%0D%0A%0D%0AThank%20you%2C%0D%0A%5BYour%20Name%5D"
+            class="rail-nda__link">
+            Request countersigned Mutual NDA &rarr;
+          </a>
+        </div>
+
+        <!-- Optional Compact Agenda Drawer -->
+        <details class="rail-agenda">
+          <summary>
+            <span id="rail-agenda-heading">Preview Session Agenda</span>
+            <svg class="rail-agenda__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <ol id="rail-agenda-list" class="rail-agenda__list"></ol>
+        </details>
+
+        <!-- Direct Executive Desk Footer -->
+        <div class="rail-desk">
+          <div class="rail-desk__label">Direct Executive Desk</div>
+          <div class="rail-desk__links">
+            <a href="mailto:business@happinesscompany.in">business@happinesscompany.in</a>
+            <a href="tel:+919481369078">+91 94813 69078</a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANE: Crisp Segmented Switcher + Live Zcal Calendar -->
+      <div class="portal-stage">
+        <div class="stage-top">
+          <div class="segment-well" role="tablist" aria-label="Select appointment type">
+            <button type="button" id="tab-client-new" class="segment-btn" role="tab" aria-selected="true"
+              aria-controls="zcal-pane-new" data-client-type="new">
+              <span class="segment-btn__main">
+                <span class="segment-btn__dot" aria-hidden="true"></span>
+                <span class="segment-btn__text">
+                  <span class="segment-btn__kicker">New Client</span>
+                  <span class="segment-btn__label">Strategic Diagnostic Session</span>
+                </span>
+              </span>
+              <span class="segment-btn__badge">60–90 min</span>
+            </button>
+
+            <button type="button" id="tab-client-existing" class="segment-btn" role="tab" aria-selected="false"
+              aria-controls="zcal-pane-existing" data-client-type="existing" tabindex="-1">
+              <span class="segment-btn__main">
+                <span class="segment-btn__dot" aria-hidden="true"></span>
+                <span class="segment-btn__text">
+                  <span class="segment-btn__kicker">Already a Client?</span>
+                  <span class="segment-btn__label">Existing Client Review Meeting</span>
+                </span>
+              </span>
+              <span class="segment-btn__badge">Active Mandate</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-calendar">
+          <script type="text/javascript" async src="https://static.zcal.co/embed/v1/embed.js"></script>
+          <div class="stage-widget-stack">
+            <!-- New Client Embed -->
+            <div id="zcal-pane-new" class="stage-pane" role="tabpanel" aria-labelledby="tab-client-new">
+              <div class="zcal-inline-widget"><a href="https://zcal.co/i/zgZ2fleP">Strategic Diagnostic Session - Schedule a meeting</a></div>
+            </div>
+
+            <!-- Existing Client Embed -->
+            <div id="zcal-pane-existing" class="stage-pane is-hidden" role="tabpanel"
+              aria-labelledby="tab-client-existing" aria-hidden="true" inert>
+              <div class="zcal-inline-widget"><a href="https://zcal.co/i/fg3A13nk">Review Meeting - Schedule a meeting</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-foot">
+          <span class="stage-foot__meta">
+            <span class="stage-foot__pulse" aria-hidden="true"></span>
+            <span>Auto time-zone detection &middot; Instant calendar confirmation</span>
+          </span>
+          <a id="stage-fallback-link" href="https://zcal.co/i/zgZ2fleP" target="_blank" rel="noopener noreferrer"
+            class="stage-foot__open">
+            Open scheduler in new tab
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ======== MINIMALIST CORPORATE LEGAL FOOTER ======== -->
+  <footer class="portal-legal">
+    <div>
+      &copy; 2026 The Happiness Company Business Solutions Private Limited. All rights reserved.
+      <span class="portal-legal__cin">CIN: U70200KL2026PTC106724</span>
+    </div>
+    <div class="portal-legal__right">Business Engineering &middot; Kollam, Kerala</div>
+  </footer>
+
+  <script>
+    (function () {
+      function buildNdaMailto(subject, intro) {
+        var body =
+          'Dear Executive Desk \u2014 The Happiness Company Business Solutions Private Limited,\r\n\r\n' +
+          intro + '\r\n\r\n' +
+          'Organization Name: [Enter Organization Name]\r\n' +
+          'Authorized Signatory & Title: [Enter Name & Designation]\r\n' +
+          'Scheduled / Preferred Session Date: [Enter Date & Time]\r\n' +
+          'Direct Contact Number: [Enter Phone Number]\r\n\r\n' +
+          'Thank you,\r\n[Your Name]';
+        return 'mailto:business@happinesscompany.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      }
+
+      var SESSIONS = {
+        new: {
+          statusLabel: 'New Client Scheduling',
+          title: 'Strategic Diagnostic Session.',
+          lead: 'A confidential working session with our senior practitioners to diagnose operational friction, workforce alignment, procurement, and margin leakage.',
+          url: 'https://zcal.co/i/zgZ2fleP',
+          ndaMailto: buildNdaMailto(
+            'Request for Countersigned Mutual NDA \u2014 Strategic Diagnostic Session',
+            'Prior to sharing organizational, operational, or financial details for our Strategic Diagnostic Session, please share your standard Mutual Non-Disclosure Agreement (NDA) for review and countersignature.'
+          ),
+          agendaHeading: 'Preview Session Agenda',
+          specsHtml:
+            '<li class="rail-spec"><span class="rail-spec__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span>60\u201390 Min &middot; Senior Practitioner-Led</span></li>' +
+            '<li class="rail-spec"><span class="rail-spec__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span>Private Video Briefing or On-Site Audit</span></li>' +
+            '<li class="rail-spec"><span class="rail-spec__icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Structured Root-Cause Brief &middot; Not a Sales Call</span></li>',
+          agenda: [
+            { idx: '01', title: 'Operational Friction Mapping', desc: 'Isolate workflow bottlenecks and execution drag.' },
+            { idx: '02', title: 'Workforce & Governance Review', desc: 'Separate capability gaps from structural design flaws.' },
+            { idx: '03', title: 'Margin & Procurement Leaks', desc: 'Identify vendor markups and consumable inefficiencies.' },
+            { idx: '04', title: 'Sequenced Intervention Plan', desc: 'Align on exact priority order so changes hold.' }
+          ]
+        },
+        existing: {
+          statusLabel: 'Active Engagement Desk',
+          title: 'Existing Client Review Meeting.',
+          lead: 'Dedicated check-in with your engagement team to review live operational KPIs, milestone delivery, escalations, and next-phase execution priorities.',
+          url: 'https://zcal.co/i/fg3A13nk',
+          ndaMailto: buildNdaMailto(
+            'Request for Countersigned Mutual NDA \u2014 Existing Client Review Meeting',
+            'Ahead of our upcoming Review Meeting, please share a countersigned copy / updated Mutual Non-Disclosure Agreement (NDA) covering the operational or financial disclosures we plan to review.'
+          ),
+          agendaHeading: 'Preview Review Scope',
+          specsHtml:
+            '<li class="rail-spec"><span class="rail-spec__icon rail-spec__icon--existing" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Live KPI &amp; Margin Yield Checkpoint</span></li>' +
+            '<li class="rail-spec"><span class="rail-spec__icon rail-spec__icon--existing" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span>Direct Delivery &amp; Advisory Team Calendar</span></li>' +
+            '<li class="rail-spec"><span class="rail-spec__icon rail-spec__icon--existing" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span><span>Video Briefing or On-Site Working Review</span></li>',
+          agenda: [
+            { idx: '01', title: 'Milestone Verification', desc: 'Review completed deliverables against engagement baseline.' },
+            { idx: '02', title: 'Operational KPIs & ROI', desc: 'Audit cost recovery, throughput, and retention metrics.' },
+            { idx: '03', title: 'Floor Escalations', desc: 'Unblock cross-functional friction in real time.' },
+            { idx: '04', title: 'Next Sprint Alignment', desc: 'Confirm owners, milestones, and execution window.' }
+          ]
+        }
+      };
+
+      var tabNew = document.getElementById('tab-client-new');
+      var tabExisting = document.getElementById('tab-client-existing');
+      var paneNew = document.getElementById('zcal-pane-new');
+      var paneExisting = document.getElementById('zcal-pane-existing');
+      var statusEl = document.getElementById('rail-status');
+      var statusLabelEl = document.getElementById('rail-status-label');
+      var titleEl = document.getElementById('rail-title');
+      var leadEl = document.getElementById('rail-lead');
+      var specsEl = document.getElementById('rail-specs');
+      var agendaHeadingEl = document.getElementById('rail-agenda-heading');
+      var agendaListEl = document.getElementById('rail-agenda-list');
+      var fallbackEl = document.getElementById('stage-fallback-link');
+      var ndaLinkEl = document.getElementById('rail-nda-link');
+
+      if (!tabNew || !tabExisting || !paneNew || !paneExisting) return;
+
+      function renderAgenda(type) {
+        var isExisting = type === 'existing';
+        agendaListEl.innerHTML = SESSIONS[type].agenda.map(function (item) {
+          return (
+            '<li class="rail-agenda__item">' +
+            '<span class="rail-agenda__idx' + (isExisting ? ' rail-agenda__idx--existing' : '') + '">' + item.idx + '</span>' +
+            '<div><strong>' + item.title + '</strong><span>' + item.desc + '</span></div>' +
+            '</li>'
+          );
+        }).join('');
+      }
+
+      function ensureZcalHydrated(pane) {
+        var widget = pane.querySelector('.zcal-inline-widget');
+        if (widget && !widget.querySelector('iframe') && !pane.dataset.zcalRetried) {
+          pane.dataset.zcalRetried = 'true';
+          var s = document.createElement('script');
+          s.type = 'text/javascript';
+          s.async = true;
+          s.src = 'https://static.zcal.co/embed/v1/embed.js';
+          pane.appendChild(s);
+        }
+        window.dispatchEvent(new Event('resize'));
+      }
+
+      function setClientType(type) {
+        var isExisting = type === 'existing';
+        var cfg = isExisting ? SESSIONS.existing : SESSIONS.new;
+
+        tabNew.setAttribute('aria-selected', String(!isExisting));
+        tabNew.tabIndex = isExisting ? -1 : 0;
+        tabExisting.setAttribute('aria-selected', String(isExisting));
+        tabExisting.tabIndex = isExisting ? 0 : -1;
+
+        paneNew.classList.toggle('is-hidden', isExisting);
+        paneNew.setAttribute('aria-hidden', String(isExisting));
+        paneNew.inert = isExisting;
+
+        paneExisting.classList.toggle('is-hidden', !isExisting);
+        paneExisting.setAttribute('aria-hidden', String(!isExisting));
+        paneExisting.inert = !isExisting;
+
+        if (statusEl) statusEl.classList.toggle('rail-status--existing', isExisting);
+        if (statusLabelEl) statusLabelEl.textContent = cfg.statusLabel;
+        if (titleEl) titleEl.textContent = cfg.title;
+        if (leadEl) leadEl.textContent = cfg.lead;
+        if (specsEl) specsEl.innerHTML = cfg.specsHtml;
+        if (agendaHeadingEl) agendaHeadingEl.textContent = cfg.agendaHeading;
+        if (fallbackEl) fallbackEl.setAttribute('href', cfg.url);
+        if (ndaLinkEl) ndaLinkEl.setAttribute('href', cfg.ndaMailto);
+
+        renderAgenda(isExisting ? 'existing' : 'new');
+        ensureZcalHydrated(isExisting ? paneExisting : paneNew);
+      }
+
+      tabNew.addEventListener('click', function () { setClientType('new'); });
+      tabExisting.addEventListener('click', function () { setClientType('existing'); });
+
+      [tabNew, tabExisting].forEach(function (tab) {
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            var nextType = tab === tabNew ? 'existing' : 'new';
+            setClientType(nextType);
+            (nextType === 'existing' ? tabExisting : tabNew).focus();
+          }
+        });
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('client') === 'existing' || window.location.hash === '#existing-client') {
+        setClientType('existing');
+      } else {
+        renderAgenda('new');
+      }
+    })();
+  </script>
+</body>
+
+</html>
